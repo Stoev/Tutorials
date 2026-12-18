@@ -137,19 +137,19 @@ In the next steps you edit the `manifest.json` file to configure the card.
 
 Finally, to display the dynamically requested data, replace the static `content` section with the following one. The `title`, `description`, and `info` properties are now dynamically requested.
 
-   ```JSON
-   "content": {
-       "item": {
-           "title": "{ShipName}",
-           "description": "{ShipAddress}",
-           "info": {
-               "value": "{ShipCountry}"
-           }
-       }
-   }
-   ```
+```JSON
+"content": {
+    "item": {
+        "title": "{ShipName}",
+        "description": "{ShipAddress}",
+        "info": {
+            "value": "{ShipCountry}"
+        }
+    }
+}
+```
 
-      ![Image depicting manifest.json file – replace content section](3-3 NEW.PNG)
+![Image depicting manifest.json file – replace content section](3-3 NEW.PNG)
 
 **Results after Step 3:**
 
@@ -206,23 +206,24 @@ If you would like to deploy the card and see how it looks on SAP Build Work Zone
        }
    }
    ```
+
       ![Image depicting manifest.json file – use $top](4-3 DATA REQ.PNG)
 
 >**IMPORTANT:** Due to an issue with the **UI Integration Card: Preview** option, you may need to replace {{destinations.Northwind}} with "https://services.odata.org/V4/Northwind/Northwind.svc" !
 
 Finally, let's also use the new parameters in the `header` section. Use the `parameters` syntax and edit (or replace) the header, so it looks like this:
 
-   ```JSON
-   "header": {
-       "title": "{parameters>/title/value}",
-       "icon": {
-           "src": "sap-icon://desktop-mobile"
-       },
-       "status": {
-           "text": "{parameters>/maxOrdersShown/value}"
-       }
-   },
-   ```
+```JSON
+"header": {
+    "title": "{parameters>/title/value}",
+    "icon": {
+        "src": "sap-icon://desktop-mobile"
+    },
+    "status": {
+        "text": "{parameters>/maxOrdersShown/value}"
+    }
+},
+```
 
       ![Image depicting manifest.json file - edit header](4-3 NEW.PNG)
 
